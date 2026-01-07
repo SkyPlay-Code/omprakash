@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- SEO METADATA -->
+    <title>Om Prakash Bisoi | CS Student Portfolio</title>
+    <meta name="description" content="Portfolio of Om Prakash Bisoi, an aspiring Computer Science Engineer and student at PM SHRI Kendriya Vidyalaya No.1 Bhubaneswar.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS STYLES -->
+    <style>
+        :root {
+            /* MONOCHROME PALETTE */
+            --primary: #f8fafc;       /* Almost White */
+            --secondary: #94a3b8;     /* Silver/Slate */
+            --dark: #0a0a0a;          /* Deep Black */
+            --darker: #000000;        /* Pure Black */
+            --glass: rgba(20, 20, 20, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Geometric Background Animation --- */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: var(--dark);
+            /* Optional Grid Pattern for that "Engineering/Graph" look */
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .geo-shape {
+            position: absolute;
+            opacity: 0.15;
+            animation: float 15s infinite linear;
+            border: 2px solid var(--secondary);
+            background: rgba(255,255,255,0.02);
+        }
+
+        /* Triangle */
+        .shape-1 {
+            top: 15%;
+            left: 10%;
+            width: 150px;
+            height: 150px;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            background: var(--secondary);
+            animation-duration: 20s;
+        }
+
+        /* Square / Diamond */
+        .shape-2 {
+            bottom: 20%;
+            right: 10%;
+            width: 200px;
+            height: 200px;
+            transform: rotate(45deg);
+            border-radius: 20px; /* Soft edges */
+            animation-duration: 25s;
+            animation-delay: -5s;
+        }
+
+        /* Circle */
+        .shape-3 {
+            top: 40%;
+            right: 30%;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 1px dashed var(--secondary);
+            background: transparent;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(20deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.8);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            margin-left: 30px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--secondary);
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- Hero Section --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            padding-top: 80px;
+        }
+
+        .hero-img-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px auto;
+            border-radius: 50%; /* Kept round */
+            padding: 8px;
+            /* Monochrome Gradient Border */
+            background: linear-gradient(135deg, #ffffff, #333333);
+            box-shadow: 0 0 30px rgba(255,255,255,0.1);
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--dark);
+            background-color: #333;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            background: linear-gradient(to bottom, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            color: var(--secondary);
+        }
+
+        .tagline {
+            display: inline-block;
+            padding: 6px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--secondary);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: var(--primary);
+            color: var(--dark);
+            border-radius: 50px;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- Sections Common --- */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 35px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+
+        /* --- About Section --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+        }
+
+        .highlight {
+            color: #ffffff;
+            font-weight: 600;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .school-badge {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .school-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+
+        /* --- Portfolio & Trivia Grid --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 5px; /* More squared for geo look */
+            font-size: 0.8rem;
+            margin: 4px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .project-placeholder {
+            height: 150px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #333;
+            border: 1px dashed #555;
+            margin-bottom: 20px;
+        }
+
+        /* --- Quote Styling --- */
+        .quote-container {
+            text-align: center;
+            font-style: italic;
+            margin-top: 20px;
+        }
+        
+        .quote-text {
+            font-size: 1.1rem;
+            color: #d4d4d8;
+        }
+
+        .quote-author {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--secondary);
+            font-style: normal;
+            font-family: 'Space Grotesk', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* --- Obsessions / List --- */
+        .obsession-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        .obsession-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            color: var(--secondary);
+        }
+        .obsession-list li i {
+            margin-right: 15px;
+            color: var(--primary);
+        }
+
+        /* --- Contact --- */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px; /* Slight square */
+            background: rgba(255,255,255,0.05);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--glass-border);
+            transition: 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            nav { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Geometric Background -->
+    <div class="bg-animation">
+        <div class="geo-shape shape-1"></div>
+        <div class="geo-shape shape-2"></div>
+        <div class="geo-shape shape-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">OM.</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#vibes">My Vibe</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="home">
+        <div class="hero-content">
+            <!-- REPLACE WITH YOUR IMAGE FILE -->
+            <div class="hero-img-container">
+                <img src="omprakashbisoi.png" alt="Om Prakash Bisoi" class="hero-img">
+            </div>
+            
+            <span class="tagline">Learning Today, Leading Tomorrow</span>
+            <h1>I'm Om Prakash Bisoi</h1>
+            <p>Future Computer Science Engineer <br> Student @ PM SHRI Kendriya Vidyalaya No.1</p>
+            <a href="#contact" class="cta-btn">Connect With Me</a>
+        </div>
+    </header>
+
+    <!-- About -->
+    <section id="about">
+        <h2 class="section-title">The Story So Far</h2>
+        <div class="about-grid">
+            <div class="card">
+                <h3>Who Am I?</h3>
+                <p style="margin-top: 15px; color: var(--secondary);">
+                    I am Om Prakash Bisoi, a determined 11th-grade student with a clear vision. While many are still figuring it out, my dream has been constant since childhood: <strong>to become a Computer Science Engineer</strong>.
+                </p>
+                <br>
+                <p style="color: var(--secondary);">
+                    Beyond the screen, I am a leader and a participant. I have proudly secured a <strong>State-Level selection in Scouts & Guides</strong> and represented my school at the <strong>National Youth Parliament</strong> in Guwahati, Assam. I believe that being "curious" and "creative" are not just words, but a way of life.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Details</h3>
+                <div class="school-badge">
+                    <div class="school-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div>
+                        <h4>KV No.1 Bhubaneswar</h4>
+                        <span style="font-size: 0.85rem; color: #666;">Class XI • CS Stream</span>
+                    </div>
+                </div>
+                <div class="school-badge">
+                    <div class="school-icon"><i class="fas fa-trophy"></i></div>
+                    <div>
+                        <h4>Achievements</h4>
+                        <span style="font-size: 0.85rem; color: #666;">Scout & Guide State • Youth Parliament National</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio & Skills -->
+    <section id="portfolio">
+        <h2 class="section-title">Work & Growth</h2>
+        <div class="grid-3">
+            <!-- Skills -->
+            <div class="card">
+                <h4><i class="fas fa-code"></i> Tech & Skills</h4>
+                <div style="margin-top: 15px;">
+                    <p style="font-size: 0.9rem; margin-bottom: 10px; color: var(--secondary);">Exploring:</p>
+                    <span class="skill-tag">Python (Basics)</span>
+                    <span class="skill-tag">Java (Learning)</span>
+                    <span class="skill-tag">HTML/CSS</span>
+                </div>
+                <div style="margin-top: 15px;">
+                    <p style="font-size: 0.9rem; margin-bottom: 10px; color: var(--secondary);">Strengths:</p>
+                    <span class="skill-tag">Leadership</span>
+                    <span class="skill-tag">Teamwork</span>
+                </div>
+            </div>
+
+            <!-- Project -->
+            <div class="card">
+                <h4><i class="fas fa-bolt"></i> ATL Project</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 15px; color: var(--secondary);">Smart Waste Management System</p>
+                <div class="project-placeholder">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--secondary);">
+                    Designed a prototype for an automatic waste detection system using sensors to help keep cities cleaner.
+                </p>
+            </div>
+
+            <!-- Future -->
+            <div class="card">
+                <h4><i class="fas fa-road"></i> The Vision</h4>
+                <p style="margin-top: 15px; font-size: 0.9rem; color: var(--secondary);">
+                    <strong>10 Year Goal:</strong> To be in the position I have always dreamed of. It may seem small to others, but for me, it is a "charm."
+                </p>
+                <br>
+                <p style="font-size: 0.9rem; color: var(--secondary);">
+                    <strong>Challenge:</strong> Learning takes time, but I live by the rule: <em>"Nothing is impossible. Everything is possible."</em>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personality / Trivia (New Section) -->
+    <section id="vibes">
+        <h2 class="section-title">My Vibe & Interests</h2>
+        <div class="about-grid">
+            <div class="card">
+                <h3>Currently Obsessed With</h3>
+                <ul class="obsession-list">
+                    <li>
+                        <i class="fas fa-tv"></i> 
+                        <div>
+                            <strong>Anime: Solo Leveling</strong>
+                            <br><span style="font-size: 0.8rem;">Watching Jin-Woo level up inspires me to grind in real life.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-book-open"></i> 
+                        <div>
+                            <strong>Reading: Manga</strong>
+                            <br><span style="font-size: 0.8rem;">Immersing myself in stories and art.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-headphones"></i> 
+                        <div>
+                            <strong>Vibe: Dark Aesthetic</strong>
+                            <br><span style="font-size: 0.8rem;">Monochrome colors, night mode, and focus.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card" style="display: flex; align-items: center; justify-content: center;">
+                <div class="quote-container">
+                    <i class="fas fa-quote-left" style="font-size: 2rem; color: var(--secondary); margin-bottom: 20px;"></i>
+                    <p class="quote-text">
+                        "Don't use your energy to worry. Use your energy to trust, believe, then grow, glow and manifest, and heal."
+                    </p>
+                    <span class="quote-author">- Mantra to Live By</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="contact-container card">
+            <h2>Let's Connect</h2>
+            <p style="margin: 15px 0; color: var(--secondary);">
+                Whether you go to KV No.1 or just want to chat about anime and code.
+            </p>
+            <div class="social-links">
+                <a href="#" class="social-btn"><i class="fas fa-envelope"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Om Prakash Bisoi. Made with <i class="fas fa-heart" style="color: #fff;"></i> in Bhubaneswar.</p>
+    </footer>
+
+</body>
+</html>
